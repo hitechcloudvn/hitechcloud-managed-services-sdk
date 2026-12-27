@@ -1,0 +1,126 @@
+> **English** | [Tiếng Việt](README.vi.md)
+
+# HiTechCloud Managed Services SDK
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Lifecycle management through the User API for HiTechCloud services without a dedicated operations API yet: Kubernetes, container registry, managed databases, security (vWAF, vCWAF, Anti-DDoS, SOC), monitoring and AI services. List services per product, labels, renewals, billing cycles, cancellations and service status updates.
+
+Official SDKs for **HiTechCloud Managed Services** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 11 endpoints in 2 groups, all generated from one manifest so every language behaves the same.
+
+| | |
+|---|---|
+| API base URL | `https://api.hitechcloud.vn/api` |
+| Authentication | `Authorization: Bearer hbuat_... personal access token or JWT` |
+| Portal (keys, settings) | <https://my.hitechcloud.vn> |
+| Documentation | <https://developers.hitechcloud.vn/user-api> |
+| Products | [/ai-platform](https://hitechcloud.vn/ai-platform), [/blockchain-node](https://hitechcloud.vn/blockchain-node), [/cyber-security-maturity-program-vcsmp](https://hitechcloud.vn/cyber-security-maturity-program-vcsmp), [/hitechcloud-threat-hunting](https://hitechcloud.vn/hitechcloud-threat-hunting), [/hitechcloud-vcwaf-cloud-firewall](https://hitechcloud.vn/hitechcloud-vcwaf-cloud-firewall), [/hitechcloud-vmonitor-platform](https://hitechcloud.vn/hitechcloud-vmonitor-platform), [/hitechcloud-vwaf](https://hitechcloud.vn/hitechcloud-vwaf), [/soc-threat-intelligence](https://hitechcloud.vn/soc-threat-intelligence), [/synthetic-monitoring](https://hitechcloud.vn/synthetic-monitoring), [/vdb-mysql](https://hitechcloud.vn/vdb-mysql), [/vks-kubernetes](https://hitechcloud.vn/vks-kubernetes) |
+| Laravel package | [hitechcloudvn/hitechcloud-managed-services-laravel](https://github.com/hitechcloudvn/hitechcloud-managed-services-laravel) |
+
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_API_URL` | Base URL (default `https://api.hitechcloud.vn/api`) |
+| `HITECHCLOUD_TOKEN` | API key (hbuat_... personal access token or JWT) |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Create a personal access token at my.hitechcloud.vn (API & MCP). For email/password login with 2FA and automatic refresh use the core User API SDK hitechcloud-sdk.
+
+## Install
+
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk/releases); registry publishing (npm, PyPI, Packagist, Maven Central, NuGet, RubyGems, crates.io) is prepared and switched on once the registry tokens are configured.
+
+| Language | Install |
+|---|---|
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk/releases/download/v0.1.0/hitechcloud-managed-services-0.1.0.tgz` |
+| Python 3.9+ | `pip install "hitechcloud-managed-services @ git+https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk@v0.1.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-managed-services-sdk/go@v0.1.0` |
+| PHP 8.1+ | add `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk"}` to `repositories`, then `composer require hitechcloud/managed-services-sdk:^0.1` |
+| Java 17+ | download `hitechcloud-managed-services-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-managed-services:0.1.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.ManagedServices.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.ManagedServices` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-managed-services", git: "https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Rust (stable) | `hitechcloud-managed-services = { git = "https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk", tag = "v0.1.0" }` |
+
+## Quick start
+
+**TypeScript**
+
+```ts
+import { ManagedServices } from "hitechcloud-managed-services";
+
+const client = new ManagedServices({ apiKey: process.env.HITECHCLOUD_TOKEN });
+const result = await client.services.service();
+```
+
+**Python**
+
+```python
+from hitechcloud_managed_services import ManagedServices
+
+client = ManagedServices()  # reads HITECHCLOUD_* from the environment
+result = client.services.service()
+```
+
+**Go**
+
+```go
+client, err := managedservices.NewClient(managedservices.Options{}) // reads HITECHCLOUD_*
+result, err := client.Services.Service(ctx)
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+
+## Products
+
+Filter your services by product with `servicesByProduct(key)` (TypeScript), `services_by_product(key)` (Python) or `ServicesByProduct(ctx, key)` (Go); the helpers call `GET /service` and keep the services whose `category_url` belongs to the product.
+
+| Key | Product | Portal categories |
+|---|---|---|
+| `kubernetes` | [vKS / vMKS Kubernetes](https://hitechcloud.vn/vks-kubernetes) | `126-kubernetes-` |
+| `managed-database` | [Managed Database (vDB)](https://hitechcloud.vn/vdb-mysql) | `database-as-a-service`, `kafka`, `vdb-opensearch`, `hitechcloud-caching-service--vcas-`, `mariadb`, `mysql`, `postgresql`, `redis`, `hitechcloud-queue-service-vkqs`, `managed-database` |
+| `cloud-firewall` | [vCWAF Cloud Firewall](https://hitechcloud.vn/hitechcloud-vcwaf-cloud-firewall) | `cloud-firewall`, `vcwaf` |
+| `vwaf` | [HiTechCloud vWAF](https://hitechcloud.vn/hitechcloud-vwaf) | `hitechcloud-waf` |
+| `anti-ddos` | [HiTechCloud Anti-DDoS](https://hitechcloud.vn/hitechcloud-vwaf) | `hitechcloud-anti-ddos` |
+| `vcsmp` | [vCSMP](https://hitechcloud.vn/cyber-security-maturity-program-vcsmp) | `hitechcloud-vcsmp` |
+| `vsoc` | [Virtual SOC](https://hitechcloud.vn/soc-threat-intelligence) | `virtual-soc--vsoc-` |
+| `endpoint-security` | [Endpoint Security](https://hitechcloud.vn/hitechcloud-threat-hunting) | `endpoint-security`, `vcloudrity` |
+| `vmonitor` | [vMonitor Platform](https://hitechcloud.vn/hitechcloud-vmonitor-platform) | `vmonitor-platform`, `vmonitor-platform-metric-`, `vmonitor-platform-log` |
+| `synthetic-monitoring` | [Synthetic Monitoring](https://hitechcloud.vn/synthetic-monitoring) | `synthetic-monitoring` |
+| `ai-gateway` | [AI Gateway](https://hitechcloud.vn/ai-platform) | `ai-gateway` |
+| `blockchain-node` | [Blockchain Node](https://hitechcloud.vn/blockchain-node) | `blockchain-node` |
+
+## Endpoints
+
+| Group | Method | Path | Description |
+|---|---|---|---|
+| `services` | GET | `/service` | List services |
+| `services` | GET | `/service/{id}` | Service details |
+| `services` | GET | `/service/{id}/methods` | List service methods |
+| `services` | POST | `/service/{id}/cancel` | Cancel Service **(real, billable or irreversible)** |
+| `services` | GET | `/service/{id}/label` | Service label |
+| `services` | POST | `/service/{id}/label` | Change service label |
+| `services` | POST | `/service/{id}/renew` | Manual Service Renew **(real, billable or irreversible)** |
+| `services` | GET | `/service/{id}/cycle` | List Billing Cycle |
+| `services` | POST | `/service/{id}/cycle` | Change Billing Cycle |
+| `serviceStatus` | GET | `/statuses` | Returns a list of all statuses with specific status |
+| `serviceStatus` | PUT | `/statuses/{id}` | Returns details of status |
+
+Call any other path with the generic `request` method of each client.
+
+## Errors
+
+HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error": ["<code>"]}`.
+## Development
+
+The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`](sdk-manifest.json); fix the manifest or the generator rather than editing generated files. CI runs the linters and unit tests of every language plus CodeQL on each pull request.
+
+## Related
+
+[HiTechCloud User API SDK](https://github.com/hitechcloudvn/hitechcloud-sdk) · [CLI](https://github.com/hitechcloudvn/hitechcloud-cli) · [Developer docs](https://developers.hitechcloud.vn/sdk) · [Customer MCP](https://developers.hitechcloud.vn/mcp-khach-hang)
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,333 @@
+{
+  "key": "managed-services",
+  "title": "HiTechCloud Managed Services",
+  "summary_en": "Lifecycle management through the User API for HiTechCloud services without a dedicated operations API yet: Kubernetes, container registry, managed databases, security (vWAF, vCWAF, Anti-DDoS, SOC), monitoring and AI services. List services per product, labels, renewals, billing cycles, cancellations and service status updates.",
+  "summary_vi": "Quản lý vòng đời qua User API cho các dịch vụ HiTechCloud chưa có API vận hành riêng: Kubernetes, container registry, cơ sở dữ liệu, bảo mật (vWAF, vCWAF, Anti-DDoS, SOC), giám sát, dịch vụ AI. Lọc dịch vụ theo sản phẩm, nhãn, gia hạn, chu kỳ, huỷ và cập nhật trạng thái dịch vụ.",
+  "products": [
+    "/ai-platform",
+    "/blockchain-node",
+    "/cyber-security-maturity-program-vcsmp",
+    "/hitechcloud-threat-hunting",
+    "/hitechcloud-vcwaf-cloud-firewall",
+    "/hitechcloud-vmonitor-platform",
+    "/hitechcloud-vwaf",
+    "/soc-threat-intelligence",
+    "/synthetic-monitoring",
+    "/vdb-mysql",
+    "/vks-kubernetes"
+  ],
+  "portal": "https://my.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/user-api",
+  "base_url": "https://api.hitechcloud.vn/api",
+  "env_prefix": "HITECHCLOUD",
+  "env_url": "HITECHCLOUD_API_URL",
+  "env_key": "HITECHCLOUD_TOKEN",
+  "env_secret": "HITECHCLOUD_SECRET",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hbuat_... personal access token or JWT"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\": [\"<code>\"]}",
+  "user_api_group": true,
+  "catalog": [
+    {
+      "key": "kubernetes",
+      "title": "vKS / vMKS Kubernetes",
+      "page": "/vks-kubernetes",
+      "categories": [
+        "126-kubernetes-"
+      ]
+    },
+    {
+      "key": "managed-database",
+      "title": "Managed Database (vDB)",
+      "page": "/vdb-mysql",
+      "categories": [
+        "database-as-a-service",
+        "kafka",
+        "vdb-opensearch",
+        "hitechcloud-caching-service--vcas-",
+        "mariadb",
+        "mysql",
+        "postgresql",
+        "redis",
+        "hitechcloud-queue-service-vkqs",
+        "managed-database"
+      ]
+    },
+    {
+      "key": "cloud-firewall",
+      "title": "vCWAF Cloud Firewall",
+      "page": "/hitechcloud-vcwaf-cloud-firewall",
+      "categories": [
+        "cloud-firewall",
+        "vcwaf"
+      ]
+    },
+    {
+      "key": "vwaf",
+      "title": "HiTechCloud vWAF",
+      "page": "/hitechcloud-vwaf",
+      "categories": [
+        "hitechcloud-waf"
+      ]
+    },
+    {
+      "key": "anti-ddos",
+      "title": "HiTechCloud Anti-DDoS",
+      "page": "/hitechcloud-vwaf",
+      "categories": [
+        "hitechcloud-anti-ddos"
+      ]
+    },
+    {
+      "key": "vcsmp",
+      "title": "vCSMP",
+      "page": "/cyber-security-maturity-program-vcsmp",
+      "categories": [
+        "hitechcloud-vcsmp"
+      ]
+    },
+    {
+      "key": "vsoc",
+      "title": "Virtual SOC",
+      "page": "/soc-threat-intelligence",
+      "categories": [
+        "virtual-soc--vsoc-"
+      ]
+    },
+    {
+      "key": "endpoint-security",
+      "title": "Endpoint Security",
+      "page": "/hitechcloud-threat-hunting",
+      "categories": [
+        "endpoint-security",
+        "vcloudrity"
+      ]
+    },
+    {
+      "key": "vmonitor",
+      "title": "vMonitor Platform",
+      "page": "/hitechcloud-vmonitor-platform",
+      "categories": [
+        "vmonitor-platform",
+        "vmonitor-platform-metric-",
+        "vmonitor-platform-log"
+      ]
+    },
+    {
+      "key": "synthetic-monitoring",
+      "title": "Synthetic Monitoring",
+      "page": "/synthetic-monitoring",
+      "categories": [
+        "synthetic-monitoring"
+      ]
+    },
+    {
+      "key": "ai-gateway",
+      "title": "AI Gateway",
+      "page": "/ai-platform",
+      "categories": [
+        "ai-gateway"
+      ]
+    },
+    {
+      "key": "blockchain-node",
+      "title": "Blockchain Node",
+      "page": "/blockchain-node",
+      "categories": [
+        "blockchain-node"
+      ]
+    }
+  ],
+  "catalog_list_endpoint": {
+    "group": "services",
+    "id": "service",
+    "items_key": "services",
+    "category_field": "category_url"
+  },
+  "endpoints": [
+    {
+      "id": "service",
+      "group": "services",
+      "method": "GET",
+      "path": "/service",
+      "summary_en": "List services",
+      "summary_vi": "List services",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceDetails",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}",
+      "summary_en": "Service details",
+      "summary_vi": "Service details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceMethods",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/methods",
+      "summary_en": "List service methods",
+      "summary_vi": "List service methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCancel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cancel",
+      "summary_en": "Cancel Service",
+      "summary_vi": "Cancel Service",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "immediate",
+          "type": "string",
+          "required": false,
+          "description": "set to <code>false</code> to terminate service at the end of billing date, <code>true</code> - terminate immediately"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Reason for this request"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceGetLabel",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/label",
+      "summary_en": "Service label",
+      "summary_vi": "Service label",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceSetLabel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/label",
+      "summary_en": "Change service label",
+      "summary_vi": "Change service label",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "New label"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "serviceRenew",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/renew",
+      "summary_en": "Manual Service Renew",
+      "summary_vi": "Manual Service Renew",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceCycle",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/cycle",
+      "summary_en": "List Billing Cycle",
+      "summary_vi": "List Billing Cycle",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCycleSet",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cycle",
+      "summary_en": "Change Billing Cycle",
+      "summary_vi": "Change Billing Cycle",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cycle",
+          "type": "string",
+          "required": false,
+          "description": "New billing cycle"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "statusUpdatesSpecific",
+      "group": "serviceStatus",
+      "method": "GET",
+      "path": "/statuses",
+      "summary_en": "Returns a list of all statuses with specific status",
+      "summary_vi": "Returns a list of all statuses with specific status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "statusUpdatesDetails",
+      "group": "serviceStatus",
+      "method": "PUT",
+      "path": "/statuses/{id}",
+      "summary_en": "Returns details of status",
+      "summary_vi": "Returns details of status",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    }
+  ]
+}

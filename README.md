@@ -35,17 +35,17 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk/releases/download/v0.2.0/hitechcloud-managed-services-0.2.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-managed-services @ git+https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk@v0.2.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-managed-services-sdk/go@v0.2.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk/releases/download/v0.2.1/hitechcloud-managed-services-0.2.1.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-managed-services @ git+https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk@v0.2.1#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-managed-services-sdk/go@v0.2.1` |
 | PHP 8.1+ | `composer require hitechcloud/managed-services-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/managed-services-sdk)) |
-| Java 17+ | download `hitechcloud-managed-services-0.2.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-managed-services:0.2.0` once published) |
-| C# / .NET 8 | download `HiTechCloud.ManagedServices.0.2.0.nupkg` from the release (`dotnet add package HiTechCloud.ManagedServices` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-managed-services", git: "https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-managed-services-0.2.1.jar` from the release (Maven `vn.hitechcloud:hitechcloud-managed-services:0.2.1` once published) |
+| C# / .NET 8 | download `HiTechCloud.ManagedServices.0.2.1.nupkg` from the release (`dotnet add package HiTechCloud.ManagedServices` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-managed-services", git: "https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk", tag: "v0.2.1", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-managed-services` ([crates.io](https://crates.io/crates/hitechcloud-managed-services)) |
-| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-managed-services-kotlin:0.2.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
-| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk.git", from: "0.2.0")`, product `HiTechCloudManagedServices` |
-| Dart 3.3+ / Flutter | `hitechcloud_managed_services: {git: {url: https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_managed_services` once on pub.dev) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-managed-services-kotlin:0.2.1")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk.git", from: "0.2.1")`, product `HiTechCloudManagedServices` |
+| Dart 3.3+ / Flutter | `hitechcloud_managed_services: {git: {url: https://github.com/hitechcloudvn/hitechcloud-managed-services-sdk.git, path: dart, ref: v0.2.1}}` (`dart pub add hitechcloud_managed_services` once on pub.dev) |
 
 ## Quick start
 

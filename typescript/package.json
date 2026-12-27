@@ -1,6 +1,6 @@
 {
   "name": "hitechcloud-managed-services",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "description": "Official TypeScript/JavaScript SDK for HiTechCloud Managed Services",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

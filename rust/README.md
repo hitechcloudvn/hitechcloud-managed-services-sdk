@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Managed Services. Async (Tokio + reqwest with 
 
 ```toml
 [dependencies]
-hitechcloud-managed-services = "0.2"
+hitechcloud-managed-services = "0.3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

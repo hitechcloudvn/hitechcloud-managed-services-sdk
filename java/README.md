@@ -1,6 +1,6 @@
 # HiTechCloud Managed Services — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-managed-services:0.2.1` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-managed-services:0.3.0` (Java 17+).
 
 ```java
 ManagedServicesClient client = ClientOptions.builder()

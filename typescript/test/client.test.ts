@@ -218,4 +218,20 @@ describe("runtime", () => {
       delete process.env.HITECHCLOUD_API_URL;
     }
   });
+
+  it("resolves base URL presets", () => {
+    const { fetch } = mock([]);
+    assert.equal(new ManagedServices({ fetch, baseUrl: "ote" }).transport.baseUrl, "https://ote.hitechcloud.vn/api");
+    assert.equal(new ManagedServices({ fetch, baseUrl: "Production" }).transport.baseUrl, "https://api.hitechcloud.vn/api");
+    process.env.HITECHCLOUD_ENV = "ote";
+    try {
+      assert.equal(new ManagedServices({ fetch }).transport.baseUrl, "https://ote.hitechcloud.vn/api");
+      process.env.HITECHCLOUD_API_URL = "production";
+      assert.equal(new ManagedServices({ fetch }).transport.baseUrl, "https://api.hitechcloud.vn/api");
+    } finally {
+      delete process.env.HITECHCLOUD_ENV;
+      delete process.env.HITECHCLOUD_API_URL;
+    }
+    assert.throws(() => new ManagedServices({ fetch, baseUrl: "staging" }));
+  });
 });

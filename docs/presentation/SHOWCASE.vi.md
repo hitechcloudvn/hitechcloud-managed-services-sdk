@@ -15,7 +15,6 @@ Tải về: [PowerPoint](hitechcloud-managed-services-sdk-vi.pptx) · [PDF](hite
 | Danh sách dịch vụ và ngày đến hạn nằm trong bảng tính | servicesByProduct đọc danh sách hiện tại từ API |
 | Thông báo bảo trì lẫn trong hộp thư chung | Công cụ của bạn đọc được các cập nhật trạng thái |
 | Đoạn mã gọi API chép từ wiki rồi mỗi nơi sửa một kiểu | Mỗi ngôn ngữ có client kèm kiểm thử, sinh từ cùng một manifest |
-| Gặp mã 429 là cả script dừng | Client chờ theo Retry-After rồi thử lại, tối đa 3 lần |
 
 ## Các lời gọi vòng đời
 
